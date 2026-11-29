@@ -2,7 +2,7 @@
 
 The headless worker takes the first `todo` row whose dependencies are `done`. Jasper sets a card to `done` after merging its PR (or asks `@claude` in the PR to do it).
 
-Statuses: `todo` · `in-review` · `done` · `blocked` · `needs-jasper` (needs his hands; the worker skips it)
+Statuses: `todo` · `in-review` · `done` · `blocked` · `needs-jasper` (needs his hands; the worker skips it) · `after-0.1.0` (moved past the v0.1.0 release; the worker skips it)
 
 | Id | Card | Phase | Status | Depends | Size |
 | --- | --- | --- | --- | --- | --- |
@@ -12,7 +12,7 @@ Statuses: `todo` · `in-review` · `done` · `blocked` · `needs-jasper` (needs 
 | P1-03 | `indieward doctor` + Windows-first install docs | 1 | done | P1-01 | S |
 | P2-01 | Godot export: traps survive (engines/godot green) | 2 | done | P1-01 | M |
 | P2-02 | Rojo .rbxlx and .rbxl: traps survive (engines/rojo green) | 2 | done | P1-01 | M |
-| P2-03 | Unity IL2CPP via GameCI (needs a Unity licence secret) | 2 | needs-jasper | P1-01 | L |
+| P2-03 | Unity IL2CPP via GameCI (needs a Unity licence secret) | 2 | after-0.1.0 | P1-01 | L |
 | P2-04 | UE5 local trap-check script + guide | 2 | done | P1-01 | S |
 | P2-05 | Optional TrustMark image backend (publicly readable marks) | 2 | done | P1-01 | L |
 | P2-06 | Research + prototype AudioSeal / Video Seal backends | 2 | done | P2-05 | L |
@@ -40,12 +40,12 @@ Statuses: `todo` · `in-review` · `done` · `blocked` · `needs-jasper` (needs 
 | P2-21 | OpenTimestamps client on Windows: detect it's broken, say so plainly | 2 | done | P1-03 | S |
 | P2-22 | Recognise a library from any one of its build files (Vue's production build is missed) | 2 | done | P2-19 | M |
 | P2-25 | `traps inject` safety: gate JSON objects, unique backups, a restore command | 2 | done | P2-09 | M |
-| P2-24 | Code fingerprint versions: pin today's tokens, warn when a registration predates them | 2 | in-review | P2-14 | M |
-| P3-06 | Bring the plugin listing privacy notes and launch posts up to date | 3 | in-review | P4-01 | S |
-| P2-26 | Check the guide's EU decompilation and court wording against the official text | 2 | in-review | P2-12 | S |
+| P2-24 | Code fingerprint versions: pin today's tokens, warn when a registration predates them | 2 | done | P2-14 | M |
+| P3-06 | Bring the plugin listing privacy notes and launch posts up to date | 3 | done | P4-01 | S |
+| P2-26 | Check the guide's EU decompilation and court wording against the official text | 2 | done | P2-12 | S |
 | P1-05 | CI gaps: doctor in ci.yml, site workflow, slow and real-library tests (workflow edits) | 1 | done | P1-03 | M |
 | P2-27 | First real run of the UE5 trap check | 2 | done | P2-04 | S |
 | P3-07 | Release workflow: first run on a pre-release tag | 3 | needs-jasper | P3-02 | S |
-| P2-28 | `traps inject` for Unity Localization string tables (split from P2-16) | 2 | needs-jasper | P2-16 | M |
-| P2-29 | UE 5.8 trap check on an encrypted Shipping build (Parasomnia demo dogfood, by 2027-05-31) | 2 | needs-jasper | P2-27 | M |
-| P1-04 | Dogfood on one of Jasper's real games (deferred: no test game yet) | 1 | needs-jasper | P1-03 | – |
+| P2-28 | `traps inject` for Unity Localization string tables (split from P2-16) | 2 | after-0.1.0 | P2-16 | M |
+| P2-29 | UE 5.8 trap check on an encrypted Shipping build (Parasomnia demo dogfood, by 2027-05-31) | 2 | after-0.1.0 | P2-27 | M |
+| P1-04 | Dogfood on one of Jasper's real games (deferred: no test game yet) | 1 | after-0.1.0 | P1-03 | – |

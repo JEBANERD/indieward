@@ -312,7 +312,7 @@ def session_status(event: dict) -> str:
     except VaultMissing:
         return ""
     s = status(v)
-    bits = [f"IndieWard vault for '{s['project']}':", "verified" if s["verified"] else "NOT verified",
+    bits = [f"IndieWard vault for '{s['project']}': {'verified' if s['verified'] else 'NOT verified'}",
             f"{s['assets']} assets, {s['builds']} builds"]
     if s["pending_timestamps"]:
         bits.append(f"{s['pending_timestamps']} pending timestamps (run retry_timestamps)")

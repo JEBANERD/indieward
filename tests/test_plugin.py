@@ -76,6 +76,40 @@ def test_session_hook_quiet_outside_vault(tmp_path):
     assert code == 0 and out == ""
 
 
+def test_session_hook_status_line(tmp_path):
+    from indieward.vault import Vault
+
+    Vault.init(tmp_path, "Lantern Moth", "Moth Studio LLC")
+    code, out, _ = _hook(["session-status"], {"cwd": str(tmp_path)})
+    assert code == 0
+    assert out.strip().startswith("IndieWard vault for 'Lantern Moth': NOT verified | 0 assets, 0 builds | ")
+
+
+def test_mcp_read_check_report_unknown_id(tmp_path):
+    from indieward.mcp_server import mcp
+    from indieward.vault import Vault
+
+    Vault.init(tmp_path, "Lantern Moth", "Moth Studio LLC")
+    out = _tool_json(asyncio.run(mcp.call_tool("read_check_report", {
+        "project_dir": str(tmp_path), "check_id": "no-such-check"})))
+    assert out == {"error": "ValueError: unknown check no-such-check", "trace": None}
+
+
+def test_read_check_report_trims_evidence(tmp_path):
+    from indieward.mcp_server import read_check_report
+    from indieward.vault import Vault
+
+    v = Vault.init(tmp_path, "Lantern Moth", "Moth Studio LLC")
+    report = v.dir / "checks" / "c1" / "report.json"
+    report.parent.mkdir(parents=True)
+    report.write_text(json.dumps({"categories": [{"name": "code", "evidence": [1, 2, 3, 4, 5, 6]}]}))
+    v.db.execute("INSERT INTO checks (id, created_at, suspect, report_path) VALUES (?,?,?,?)",
+                 ("c1", "2026-01-01T00:00:00Z", "Clone", "checks/c1/report.json"))
+    v.db.commit()
+    out = read_check_report(str(tmp_path), "c1")
+    assert out == {"categories": [{"name": "code", "evidence": [1, 2, 3, 4]}]}
+
+
 def test_manifests_valid_json():
     for f in (ROOT / ".claude-plugin" / "marketplace.json", ROOT / "plugin" / ".claude-plugin" / "plugin.json",
               ROOT / "plugin" / ".mcp.json", ROOT / "plugin" / "hooks" / "hooks.json"):

@@ -176,6 +176,8 @@ def read_check_report(project_dir: str, check_id: str) -> dict:
     """The full report for a check (evidence trimmed for length)."""
     v = find_vault(project_dir)
     row = v.db.execute("SELECT report_path FROM checks WHERE id=?", (check_id,)).fetchone()
+    if not row:
+        raise ValueError(f"unknown check {check_id}")
     r = json.loads(v.path(row[0]).read_text())
     for c in r["categories"]:
         c["evidence"] = c["evidence"][:4]

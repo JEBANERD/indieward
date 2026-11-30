@@ -8,3 +8,5 @@ indieward_out/
 .headless/
 node_modules/
 site/dist/
+/INBOX.md
+/STATUS.md

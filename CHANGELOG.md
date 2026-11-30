@@ -4,7 +4,7 @@ All notable changes to IndieWard. The format follows [Keep a Changelog](https://
 
 To release: put the date on the version's heading (or add a new `## [x.y.z] - YYYY-MM-DD` section and bump `version` in `pyproject.toml`), merge, then push the tag `vx.y.z`. See [docs/releasing.md](docs/releasing.md).
 
-## [Unreleased]
+## [0.1.1] - 2026-11-30
 
 ### Fixed
 - The `read_check_report` MCP tool says `unknown check <id>` when the id doesn't exist, instead of failing with a `TypeError`.

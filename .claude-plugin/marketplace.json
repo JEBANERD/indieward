@@ -9,7 +9,7 @@
       "name": "indieward",
       "source": "./plugin",
       "description": "Guided game protection: ownership proof, watermarks, trap markers, clone checks and takedown drafts (never sent for you).",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "productivity"
     }
   ]

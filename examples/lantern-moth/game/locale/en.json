@@ -1,0 +1,16 @@
+{
+  "game.title": "Lantern Moth",
+  "game.tagline": "Carry the light from lamp to lamp before the dark swallows the square.",
+  "menu.start": "Press any arrow key to fly",
+  "menu.restart": "Press R to fly again",
+  "hud.glow": "Glow",
+  "hud.lamps": "Lamps lit",
+  "hud.time": "Time",
+  "end.win": "The square is lit. The statues open their eyes.",
+  "end.lose": "Your glow went out. The night keeps you until dawn.",
+  "hint.cold": "Cold lamps need a bright moth to wake them.",
+  "hint.chain": "Light five lamps in a row for the lamplighter's blessing.",
+  "lore.bell": "The lantern moths only fly when the bell tower rings at midnight.",
+  "lore.maren": "Old Maren says the first moth was a spark that refused to go out.",
+  "lore.lamp": "A lamp that flickers is asking for help, not warning you away."
+}

@@ -2,13 +2,13 @@
 
 **Time:** 15-25 min.
 **Why:** once it's listed, people can find and install IndieWard from inside Claude without adding the marketplace by hand.
-**Status (checked 2026-12-04):** not submitted. `claude plugin validate plugin --profile directory --strict` passes with nothing to report (Claude Code 2.1.312). The engine is on PyPI, so the install line in the plugin README (`pipx install "indieward[mcp]"`) works.
+**Status (checked 2026-12-14):** not submitted. `claude plugin validate plugin --profile directory --strict` passes with nothing to report (Claude Code 2.1.341). The engine is on PyPI, so the install line in the plugin README (`pipx install "indieward[mcp]"`) works.
 
-The form steps below come from Anthropic's docs ("Submit a plugin", https://claude.com/docs/plugins/submit). Claude couldn't open the portal itself because it needs your login, so a label may differ slightly. The order of the steps won't.
+The form steps below come from Anthropic's docs ("Submit your plugin", https://claude.com/docs/plugins/submit, and "Track your directory submission", https://claude.com/docs/directory/submission-status; re-checked 2026-12-14). Claude couldn't open the portal itself because it needs your login, so a label may differ slightly. The order of the steps won't.
 
 ## Before you start
 
-- A paid claude.ai plan (Pro, Max, Team or Enterprise). Free accounts can't submit.
+- A paid claude.ai plan (Pro, Max, Ultra, Team or Enterprise; on Team and Enterprise you must be an Owner). Free accounts can't submit.
 - Your GitHub account connected on claude.ai with push access to `JEBANERD/indieward`. The portal offers to connect it if it isn't.
 - The repo is public. Nothing else needed.
 
@@ -17,9 +17,9 @@ The form steps below come from Anthropic's docs ("Submit a plugin", https://clau
 1. Open https://claude.ai/directory/manage → **Submit new** → **Plugin bundle**. (Not "MCP connector".)
 2. **Source**
    - Repository: `JEBANERD/indieward`
-   - Plugin path: `plugin`
-   - Branch or tag: leave empty (tracks `main`)
-   - Click **Validate**. Expect no blocking findings. If any appear, copy them into a Claude session in this repo, push the fix, then click **Re-validate**.
+   - Plugin path (optional): `plugin`
+   - Branch or tag (optional): leave empty (tracks `main`)
+   - Click **Validate**. Expect no blocking findings. If any appear, copy them into a Claude session in this repo, push the fix, then click **Validate** again. (A result covers one commit, so validate again after any push.)
 3. **Listing details**: nothing to type. The name, description and version come from `plugin/.claude-plugin/plugin.json`, and the long description from `plugin/README.md`. Check it reads "indieward", version 0.1.1, MIT.
 4. **Data handling**: four questions. Answers, taken from the privacy notes in `plugin-listing.md`:
 
@@ -35,11 +35,12 @@ The form steps below come from Anthropic's docs ("Submit a plugin", https://clau
    - Contact email: your studio address (Anthropic uses it for questions about the submission).
    - Read the four acknowledgements and tick them. They point to the Anthropic Software Directory Terms and Policy; read those yourself before ticking.
 6. **Review and submit**
-   - How new versions arrive: **GitHub push webhook** (the default).
+   - **How new versions reach the directory**: **GitHub push webhook** (the default; the other choice is "Scheduled check only").
    - **Auto-publish passing versions**: leave off, so a reviewer publishes each version.
    - Click **Submit for review**.
+   - On the **Plugin submitted for review** page, click **Set up push updates** (you have admin access to the repo, which it needs). If you skip it, it is under **Submissions** → the plugin → **Settings** tab → **Updates** → **Set up**.
 
-**Done looks like:** the portal's **Submissions** list shows IndieWard as **Scanning**, then **In review**. Nothing to do until it says **Needs changes** (fix and re-validate) or **Published**. "Approved" alone isn't installable yet; only "Published" is. Anthropic doesn't promise a review time. Questions go to directory@anthropic.com.
+**Done looks like:** the portal's **Submissions** list shows IndieWard as **Scanning**, then **In review**. Nothing to do until it says **Needs changes** (the plugin's page names what to change; push the fix, then **Check for new commits**, or **Resubmit for review** on the **Review** tab if it was rejected) or **Approved**. At **Approved**, the card says who publishes: if it names you, click **Publish** on the plugin's page, and a reviewer then puts it live. "Approved" alone isn't installable yet; only **Published** is. Anthropic doesn't promise a review time. Questions: the plugin's menu → **Get help** or **Contact Anthropic**, or directory@anthropic.com (slower).
 
 ## If the form asks for more
 

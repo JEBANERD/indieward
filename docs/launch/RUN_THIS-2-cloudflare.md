@@ -2,9 +2,9 @@
 
 **Time:** 15-25 min (add 5 min if you need a Cloudflare account).
 **Why:** `.github/workflows/site.yml` builds the guide site on every push to `main`. It deploys to the Cloudflare Pages project `indieward`, but only once the repo has the two secrets below. Until then each run says "deploy skipped".
-**Status (checked 2026-12-04):** no Cloudflare secrets in the repo; https://indieward.pages.dev doesn't resolve yet.
+**Status (checked 2026-12-14):** no Cloudflare secrets in the repo; https://indieward.pages.dev doesn't resolve yet.
 
-Click paths follow Cloudflare's docs as of 2026-12-04 ("Direct Upload" and "Use Direct Upload with continuous integration"). If a button name has moved, the same steps are in https://developers.cloudflare.com/pages/get-started/direct-upload/.
+Click paths follow Cloudflare's docs, re-checked 2026-12-14 with no change ("Direct Upload" and "Use Direct Upload with continuous integration"). If a button name has moved, the same steps are in https://developers.cloudflare.com/pages/get-started/direct-upload/.
 
 ## A. Build the site folder (3 min)
 

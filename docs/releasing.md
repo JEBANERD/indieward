@@ -4,7 +4,11 @@ Releases come from `.github/workflows/release.yml`. Pushing a tag `vX.Y.Z` runs 
 
 ## Each release
 
-1. In `CHANGELOG.md`, give the version's heading a date, e.g. `## [0.1.0] - 2026-11-02`. For a later version, add a new section, and set the same version in `pyproject.toml`.
+1. In `CHANGELOG.md`, give the version's heading a date, e.g. `## [0.1.0] - 2026-11-02`. For a later version, rename `## [Unreleased]` to the new version (or add a new section), and set the same version in all four places:
+   - `pyproject.toml`: `version` (the package version on PyPI)
+   - `src/indieward/__init__.py`: `__version__` (what `indieward --version` shows)
+   - `plugin/.claude-plugin/plugin.json`: `version` (the Claude plugin)
+   - `.claude-plugin/marketplace.json`: the `indieward` plugin's `version` (the plugin marketplace listing)
 2. Merge that to `main`. The pull request runs the release workflow as a dry run (build, test and SBOM; nothing is published).
 3. Tag the merge commit and push the tag:
 
@@ -16,7 +20,7 @@ Releases come from `.github/workflows/release.yml`. Pushing a tag `vX.Y.Z` runs 
    git push origin v0.1.0
    ```
 
-The workflow stops before building anything if the tag doesn't match the `pyproject.toml` version, or if the changelog has no section for it.
+The workflow stops before building anything if the tag doesn't match the `pyproject.toml` version, or if the changelog has no section for it. It doesn't check the other three places, so check those yourself before you merge.
 
 ## One-time PyPI setup (Jasper)
 

@@ -48,4 +48,4 @@ Statuses: `todo` · `in-review` · `done` · `blocked` · `needs-jasper` (needs 
 | P3-07 | Release workflow: first run on a pre-release tag | 3 | done | P3-02 | S |
 | P2-28 | `traps inject` for Unity Localization string tables (split from P2-16) | 2 | after-0.1.0 | P2-16 | M |
 | P2-29 | UE 5.8 trap check on an encrypted Shipping build (Parasomnia demo dogfood, by 2027-05-31) | 2 | after-0.1.0 | P2-27 | M |
-| P1-04 | Dogfood on one of Jasper's real games (deferred: no test game yet) | 1 | after-0.1.0 | P1-03 | – |
+| P1-04 | Dogfood run on a game: the open test game `examples/lantern-moth` or one of Jasper's | 1 | needs-jasper | P1-03 | – |

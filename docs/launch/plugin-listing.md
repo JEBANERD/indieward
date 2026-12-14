@@ -1,6 +1,6 @@
 # Plugin directory listing (draft)
 
-Copy for Anthropic's plugin directory submission. Jasper submits; nothing here has been sent.
+Copy for Anthropic's plugin directory submission. Jasper submits; nothing here has been sent. Click by click: [RUN_THIS-3-plugin-directory.md](RUN_THIS-3-plugin-directory.md).
 
 Validation: `claude plugin validate plugin --profile directory --strict` passed with nothing to report (Claude Code 2.1.312). The directory also runs a safety scan and policy review that the local command doesn't.
 
